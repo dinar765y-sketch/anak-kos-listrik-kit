@@ -319,7 +319,7 @@ const FgProps: React.FC<{f: number}> = ({f}) => (<group>
 </group>);
 
 export const SetBefore: React.FC<P> = ({f}) => {
-  const {name, t, lf} = shotAt(f);
+  const {name, t, lf, len} = shotAt(f);
   const ease = 1 - (1 - t) * (1 - t);
   const lidU = (lf % 48) / 48;
   const lid = Math.max(0, Math.min(1, (lidU - 0.2) / 0.3)) * (1 - Math.max(0, Math.min(1, (lidU - 0.8) / 0.18)));
@@ -655,7 +655,7 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <Dapur f={f} sign="TIT TIT!" />
         <B c={WOOD} p={[0, 0.52, -0.75]} s={[2.5, 0.11, 0.85]} />
         {[-0.85, 0, 0.85].map((x, i) => <group key={i}>
-          <C c="#ffffff" p={[x, 0.62 + (lf > s.len * 0.45 ? Math.abs(Math.sin(f * 0.4 + i)) * 0.07 : 0), -0.7]} s={[0.23, 0.06, 0.23]} />
+          <C c="#ffffff" p={[x, 0.62 + (lf > len * 0.45 ? Math.abs(Math.sin(f * 0.4 + i)) * 0.07 : 0), -0.7]} s={[0.23, 0.06, 0.23]} />
           <S c={LAMP} p={[x, 0.68, -0.7]} s={[0.17, 0.07, 0.17]} />
           <Steam p={[x, 0.75, -0.62]} f={f + i * 9} big={0.6} n={5} />
         </group>)}
